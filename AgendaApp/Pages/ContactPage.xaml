@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaApp.Pages.ContactPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               x:Name="tituloLabel"/>
+
+        <Entry Placeholder="Nombre"
+               Text="{Binding CurrentContact.Name}"/>
+
+        <Entry Placeholder="Teléfono"
+               Text="{Binding CurrentContact.Phone}"
+               Keyboard="Telephone"/>
+
+        <Entry Placeholder="Email"
+               Text="{Binding CurrentContact.Email}"
+               Keyboard="Email"/>
+
+        <Button Text="Guardar"
+                Command="{Binding SaveContactCommand}"
+                BackgroundColor="Green"
+                TextColor="White"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

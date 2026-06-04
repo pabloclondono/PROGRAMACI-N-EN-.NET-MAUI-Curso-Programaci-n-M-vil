@@ -1,0 +1,91 @@
+===========================================
+    COMANDOS ÚTILES - .NET MAUI (Linux)
+===========================================
+
+🐌 CÓMO USAR ESTE ARCHIVO
+──────────────────────────
+1. Abre la terminal
+2. Busca el proyecto que quieras ejecutar (más abajo)
+3. Selecciona TODO el bloque de ese proyecto (3 líneas)
+4. Pégalo en la terminal y presiona Enter
+5. Espera a que compile solo y la app se abrirá en el móvil
+
+
+🔥 PROYECTO: MiniCalculadora  (Programa 2)
+─────────────────────────────────────────
+export RUTA=$HOME/Documentos/movil/MiniCalculadora && export APP=com.companyname.minicalculadora && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+🔥 PROYECTO: ClimaApp  (Programa 3)
+───────────────────────────────────
+export RUTA=$HOME/Documentos/movil/ClimaApp && export APP=com.companyname.climaapp && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+🔥 PROYECTO: ListaTareas  (Programa 4)
+──────────────────────────────────────
+export RUTA=$HOME/Documentos/movil/ListaTareas && export APP=com.companyname.listatareas && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+🔥 PROYECTO: AgendaApp  (Programa 5)
+────────────────────────────────────
+export RUTA=$HOME/Documentos/movil/AgendaApp && export APP=com.companyname.agendaapp && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+🔥 PROYECTO: MiPrimeraAppMAUI  (Programa 1)
+───────────────────────────────────────────
+export RUTA=$HOME/Documentos/movil/MiPrimeraAppMAUI && export APP=com.companyname.miprimeraappmaui && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+📦 COMPILAR SIN EJECUTAR (solo para ver si hay errores)
+───────────────────────────────────────────────────────
+export RUTA=$HOME/Documentos/movil/MiniCalculadora && cd "$RUTA" && ~/.dotnet/dotnet build -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+🧹 LIMPIAR COMPILACIÓN
+──────────────────────
+export RUTA=$HOME/Documentos/movil/MiniCalculadora && cd "$RUTA" && ~/.dotnet/dotnet clean -f net8.0-android
+
+
+📱 COMANDOS DE DISPOSITIVO
+───────────────────────────
+
+# Ver si el móvil está conectado
+~/android-sdk/platform-tools/adb devices
+
+# Reiniciar ADB (si no reconoce el móvil)
+~/android-sdk/platform-tools/adb kill-server && ~/android-sdk/platform-tools/adb start-server
+
+# Ver logs de la app en vivo (presiona Ctrl+C para salir)
+export APP=com.companyname.minicalculadora && ~/android-sdk/platform-tools/adb -s R5CWB0B5SJD logcat | grep -i "$APP"
+
+# Desinstalar la app del móvil
+export APP=com.companyname.minicalculadora && ~/android-sdk/platform-tools/adb -s R5CWB0B5SJD uninstall "$APP"
+
+
+🆕 CREAR UN PROYECTO NUEVO (para los programas 3, 4, 5)
+────────────────────────────────────────────────────────
+
+Paso 1 — Crear el proyecto:
+cd $HOME/Documentos/movil && ~/.dotnet/dotnet new maui -n MiApp
+
+Paso 2 — Editar a mano el archivo "MiApp/MiApp.csproj":
+   - Cambiar TargetFrameworks a solo: net8.0-android
+   - Agregar esta línea abajo: <AndroidSdkDirectory>$(HOME)/android-sdk</AndroidSdkDirectory>
+
+Paso 3 — Copiar el global.json:
+cp $HOME/Documentos/movil/MiniCalculadora/global.json $HOME/Documentos/movil/MiApp/
+
+Paso 4 — Probar que compile:
+export RUTA=$HOME/Documentos/movil/MiApp && cd "$RUTA" && ~/.dotnet/dotnet build -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+Paso 5 — Ejecutar en el móvil:
+export RUTA=$HOME/Documentos/movil/MiApp && export APP=com.companyname.miapp && export SERIAL=R5CWB0B5SJD && cd "$RUTA" && ~/.dotnet/dotnet build -t:Run -f net8.0-android -p:AndroidSdkDirectory=$HOME/android-sdk
+
+
+⚠️  RECORDATORIOS IMPORTANTES
+──────────────────────────────
+- Usar SIEMPRE ~/.dotnet/dotnet (NUNCA /usr/share/dotnet)
+- global.json requiere SDK 8.0.421 con rollForward: latestFeature
+- En Linux solo existe maui-android (maui completo no funciona)
+- pnpm para JS (NUNCA npm)
+===========================================
